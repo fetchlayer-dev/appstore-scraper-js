@@ -237,6 +237,8 @@ Field names follow the [FetchLayer App Store API reference](https://fetchlayer.d
 
 All official [FetchLayer](https://fetchlayer.dev/) SDKs live in the [fetchlayer-dev](https://github.com/fetchlayer-dev) organization:
 
+- [@fetchlayer/sdk](https://github.com/fetchlayer-dev/fetchlayer-js) — every platform in one typed JavaScript & TypeScript client (`npm i @fetchlayer/sdk`)
+- [fetchlayer-go](https://github.com/fetchlayer-dev/fetchlayer-go) — the Go SDK, every platform (`go get github.com/fetchlayer-dev/fetchlayer-go`)
 - [@fetchlayer/reddit](https://github.com/fetchlayer-dev/reddit-scraper-js) — Reddit (`npm i @fetchlayer/reddit`)
 - [@fetchlayer/twitter](https://github.com/fetchlayer-dev/twitter-scraper-js) — Twitter/X (`npm i @fetchlayer/twitter`)
 - [@fetchlayer/youtube](https://github.com/fetchlayer-dev/youtube-scraper-js) — YouTube comments & transcripts (`npm i @fetchlayer/youtube`)
