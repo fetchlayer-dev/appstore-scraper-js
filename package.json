@@ -1,6 +1,6 @@
 {
   "name": "@fetchlayer/appstore",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Official FetchLayer SDK for Apple App Store data. Scrape App Store reviews and search apps with JavaScript and TypeScript.",
   "license": "MIT",
   "type": "module",

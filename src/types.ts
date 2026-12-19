@@ -39,6 +39,8 @@ export interface GetReviewsParams {
   pages?: number;
   reviewsPerPage?: number;
   sort?: ReviewSort;
+  /** Only reviews dated on or after this ISO 8601 date, e.g. "2026-01-31". */
+  since?: string;
 }
 
 // ---------------------------------------------------------------------------
@@ -80,18 +82,24 @@ export interface PlatformReviewBreakdown {
   platform?: string;
   reviews?: number;
   pages?: number;
+  complete?: boolean;
 }
 
-/** A single App Store review */
+/** A single App Store review (fields as returned by the live API). */
 export interface Review {
   id?: string;
+  /** Star rating, 1–5. */
   rating?: number;
   title?: string;
-  body?: string;
-  author?: string;
-  version?: string;
+  /** The review text. */
+  review?: string;
+  /** The reviewer's display name. */
+  userName?: string;
+  /** ISO 8601 time the review was posted. */
   date?: string;
-  helpfulCount?: number;
+  isEdited?: boolean;
+  /** Fields added to the API after this version. */
+  [key: string]: unknown;
 }
 
 /** Response from searchApps */
@@ -100,6 +108,8 @@ export interface SearchAppsResponse {
   country?: string;
   platform?: string;
   results?: AppItem[];
+  transport?: string;
+  [key: string]: unknown;
 }
 
 /** Response from getReviews */
@@ -110,4 +120,9 @@ export interface GetReviewsResponse {
   pagesFetched?: number;
   totalTimeSec?: string;
   platforms?: PlatformReviewBreakdown[];
+  /** True when every requested page was fetched. */
+  complete?: boolean;
+  notes?: string[];
+  transport?: string;
+  [key: string]: unknown;
 }

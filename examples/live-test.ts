@@ -19,5 +19,5 @@ const reviews = await appstore.getReviews({
 console.log(`✅ getReviews: ${reviews.reviews?.length ?? 0} reviews (${reviews.pagesFetched} pages)`);
 if (reviews.reviews?.length) {
   const r = reviews.reviews[0];
-  console.log(`   ${r.rating}★ "${r.title}" — "${r.body?.slice(0, 60)}..."`);
+  console.log(`   ${r.rating}★ "${r.title}" — "${r.review?.slice(0, 60)}..."`);
 }
