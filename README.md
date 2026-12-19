@@ -1,14 +1,17 @@
-# App Store Reviews Scraper & API Client for JavaScript / TypeScript
+# FetchLayer App Store SDK for JavaScript & TypeScript
+
+> App Store reviews scraper & API client: reviews and app search as JSON.
 
 [![npm](https://img.shields.io/npm/v/@fetchlayer/appstore)](https://www.npmjs.com/package/@fetchlayer/appstore)
 [![license](https://img.shields.io/npm/l/@fetchlayer/appstore)](https://github.com/fetchlayer-dev/appstore-scraper-js/blob/main/LICENSE)
 [![types](https://img.shields.io/npm/types/@fetchlayer/appstore)](https://www.npmjs.com/package/@fetchlayer/appstore)
+[![docs](https://img.shields.io/badge/docs-fetchlayer.dev-111)](https://fetchlayer.dev/documentation/appstore)
 
-The official JavaScript & TypeScript SDK for the [FetchLayer](https://fetchlayer.dev) App Store API.
+The official JavaScript & TypeScript SDK for the [FetchLayer](https://fetchlayer.dev/) App Store API. FetchLayer is the public-data API for 41 platforms — Reddit, X/Twitter, TikTok, Instagram, YouTube, app-store and Google reviews, ad libraries, storefronts and search — over REST or as an [MCP server](https://fetchlayer.dev/mcp) for AI agents.
 
-Scrape App Store reviews. Search apps. Get ratings, review text, versions, and dates. All as clean JSON from a single API — no App Store Connect account, no iTunes API quirks, no HTML parsing.
+Scrape App Store reviews. Search apps. Get ratings, titles, review text and dates. All as clean JSON from a single API — no App Store Connect account, no iTunes API quirks, no HTML parsing.
 
-> **Open-source SDK, hosted API.** This package is MIT-licensed. The API requires a free [FetchLayer API key](https://fetchlayer.dev/signin) — no subscriptions, no contracts, no lock-in. Pay only for what you use.
+> **Open-source SDK, hosted API.** This package is MIT-licensed. The API requires a free [FetchLayer API key](https://fetchlayer.dev/signin) — 30 free requests, no card, no contract. Pay only for what you use.
 
 ---
 
@@ -96,8 +99,8 @@ const reviews = await appstore.getReviews({
 
 for (const review of reviews.reviews ?? []) {
   console.log(`${"★".repeat(review.rating ?? 0)} ${review.title}`);
-  console.log(`  ${review.body}`);
-  console.log(`  ${review.author} · v${review.version} · ${review.date}`);
+  console.log(`  ${review.review}`);
+  console.log(`  ${review.userName} · ${review.date}`);
 }
 ```
 
@@ -122,7 +125,7 @@ const results = await appstore.searchApps({
 });
 
 for (const app of results.results ?? []) {
-  console.log(`${app.name} by ${app.developer} — ${app.rating}★ (${app.ratingCount} ratings)`);
+  console.log(`${app.name} — ${app.rating}★ (${app.ratingCount} ratings)`);
 }
 ```
 
@@ -170,7 +173,7 @@ const appstore = new FetchLayerAppStore({
 
 You call FetchLayer → FetchLayer returns structured App Store data as JSON → you use it however you want.
 
-No Apple developer account needed. No App Store Connect access. No scraping infrastructure on your end.
+No App Store Connect access.
 
 ---
 
@@ -178,10 +181,10 @@ No Apple developer account needed. No App Store Connect access. No scraping infr
 
 | | |
 | --- | --- |
-| **Free tier** | Included with every account — start building immediately |
+| **Free to start** | 30 free requests on every new account, no card |
 | **Pay-as-you-go** | $1.99 per 1,000 requests. Credits never expire. |
 | **Subscriptions** | Available for heavy use — predictable pricing at scale |
-| **Rate limits** | None |
+| **Rate limits** | No fixed limits on the shared API |
 
 Review retrieval is billed per page actually fetched — inspect `pagesFetched` in the response for the amount retrieved. No credit card required to start. No monthly commitment. No overages. [Get your API key →](https://fetchlayer.dev/signin)
 
@@ -194,7 +197,33 @@ Review retrieval is billed per page actually fetched — inspect `pagesFetched` 
 - **Product feedback** — find feature requests, bugs, and unmet needs in your reviews
 - **Sentiment analysis** — pull reviews and run NLP on real customer opinions
 - **App store optimization (ASO)** — understand what users praise and criticize
-- **AI agents** — give your LLM real-time App Store context via FetchLayer's [MCP server](https://fetchlayer.dev/app-store-reviews-api)
+- **AI agents** — give your LLM real-time App Store context via FetchLayer's [MCP server](https://fetchlayer.dev/mcp)
+
+---
+
+## Using with AI agents and LLMs
+
+Copy this into your agent's instructions or a coding assistant:
+
+```ts
+// npm i @fetchlayer/appstore   ·   export FETCHLAYER_API_KEY=...   (free key: https://fetchlayer.dev/signin)
+import { FetchLayerAppStore } from "@fetchlayer/appstore";
+const appstore = new FetchLayerAppStore({ apiKey: process.env.FETCHLAYER_API_KEY! });
+const { reviews } = await appstore.getReviews({ appId: "284882215", country: "us" });
+for (const r of reviews ?? []) console.log(`${r.rating}★ ${r.title} — ${r.userName}`);
+```
+
+Field names follow the [FetchLayer App Store API reference](https://fetchlayer.dev/documentation/appstore). Paging: pass a response's `nextCursor` back as `cursor` with the same other parameters. Prefer no code? Connect FetchLayer's [MCP server](https://fetchlayer.dev/mcp) to Claude, Cursor or any MCP client and ask in plain English.
+
+---
+
+## Related SDKs
+
+All official [FetchLayer](https://fetchlayer.dev/) SDKs live in the [fetchlayer-dev](https://github.com/fetchlayer-dev) organization:
+
+- [@fetchlayer/reddit](https://github.com/fetchlayer-dev/reddit-scraper-js) — Reddit (`npm i @fetchlayer/reddit`)
+- [@fetchlayer/twitter](https://github.com/fetchlayer-dev/twitter-scraper-js) — Twitter/X (`npm i @fetchlayer/twitter`)
+- [@fetchlayer/youtube](https://github.com/fetchlayer-dev/youtube-scraper-js) — YouTube comments & transcripts (`npm i @fetchlayer/youtube`)
 
 ---
 
