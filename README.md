@@ -1,5 +1,11 @@
 # FetchLayer App Store SDK for JavaScript & TypeScript
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/fetchlayer-dev/appstore-scraper-js/main/assets/banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/fetchlayer-dev/appstore-scraper-js/main/assets/banner-light.svg">
+  <img alt="FetchLayer for the App Store: official App Store SDK for JavaScript and TypeScript" src="https://raw.githubusercontent.com/fetchlayer-dev/appstore-scraper-js/main/assets/banner.png" width="100%">
+</picture>
+
 > App Store reviews scraper & API client: reviews and app search as JSON.
 
 [![npm](https://img.shields.io/npm/v/@fetchlayer/appstore)](https://www.npmjs.com/package/@fetchlayer/appstore)
